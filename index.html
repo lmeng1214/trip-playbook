@@ -200,27 +200,6 @@
       .go { display: inline-block; min-width: 16px; text-align: right; font-weight: 500; }
       .pl .go { float: right; margin: 0 0 0 4px; }
       .hnote { display: block; margin-top: 4px; font-weight: 500; color: var(--muted); }
-      .nowbox { margin-top: 8px; border-top: 1px solid var(--rule); }
-      .nl {
-        display: grid;
-        grid-template-columns: var(--rail) minmax(0, 1fr) 44px;
-        column-gap: 4px;
-        grid-column: 1 / -1;
-        align-items: start;
-        width: 100%;
-        min-height: 44px;
-        text-align: left;
-      }
-      .nowbox > .msg { grid-column: 2 / -1; }
-      .nl .on {
-        grid-column: 2 / -1;
-        min-width: 0;
-        padding: 8px 0;
-        font-size: 16px;
-        line-height: 22px;
-        font-weight: 600;
-        overflow-wrap: break-word;
-      }
       .filters {
         display: flex;
         flex-wrap: wrap;
@@ -277,25 +256,6 @@
         flex: 0 0 auto;
       }
       details[open] > summary .chev, .exp.open .chev { transform: rotate(135deg); }
-      .crow {
-        display: grid;
-        grid-template-columns: var(--rail) minmax(0, 1fr);
-        column-gap: 4px;
-        align-items: start;
-        width: 100%;
-        min-height: 44px;
-        border-top: 1px solid var(--rule);
-        text-align: left;
-      }
-      .crow .on {
-        min-width: 0;
-        padding: 8px 0;
-        font-size: 16px;
-        line-height: 22px;
-        font-weight: 500;
-        overflow-wrap: break-word;
-      }
-      .plan { border-top: 1px solid var(--rule); }
       .row {
         display: grid;
         grid-template-columns: var(--rail) minmax(0, 1fr) 44px;
@@ -320,7 +280,6 @@
         letter-spacing: 0;
         color: var(--amber);
       }
-      .nl .when { line-height: 22px; padding-bottom: 0; }
       .when .frag { display: block; white-space: nowrap; }
       .when .flex { color: var(--muted); font-weight: 500; }
       .ttl { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
@@ -494,8 +453,8 @@
         color: var(--now-ink);
       }
       .row.past .pl, .row.past .tag, .row.past .trv, .row.past .sub,
-      .crow.past .on, .row.is-done .pl { color: var(--past); }
-      .row.past .when, .crow.past .when, .row.is-done .when {
+      .row.is-done .pl { color: var(--past); }
+      .row.past .when, .row.is-done .when {
         color: var(--quiet);
         background: transparent;
       }
@@ -555,14 +514,12 @@
       @keyframes inR { from { transform: translateX(-12px); opacity: 0.2; } to { transform: none; opacity: 1; } }
       @keyframes bumpL { 40% { transform: translateX(-10px); } }
       @keyframes bumpR { 40% { transform: translateX(10px); } }
-      @keyframes fl { from { background: rgba(28, 25, 20, 0.06); } to { background: transparent; } }
       main.sl > * { animation: inL 0.24s ease-out; }
       main.sr > * { animation: inR 0.24s ease-out; }
       main.bl > * { animation: bumpL 0.26s ease-out; }
       main.br > * { animation: bumpR 0.26s ease-out; }
-      .row.flash { animation: fl 0.6s ease-out; }
       @media (prefers-reduced-motion: reduce) {
-        main *, .row.flash { animation: none !important; }
+        main * { animation: none !important; }
       }
     </style>
   </head>
@@ -594,8 +551,7 @@
           e = null,
           n = null,
           a = !1,
-          o = "day",
-          r = !1;
+          o = "day";
         function s() {
           var t = Date.now();
           if (d && d.now) {
@@ -1083,41 +1039,6 @@
             "</article>"
           );
         }
-        function X(n, a, o) {
-          var r = "",
-            s = e.days[0],
-            c = g(o),
-            l = function (t, e) {
-              return (
-                '<button class="nl" data-jump="' +
-                e.idx +
-                '"' +
-                A(e.srcs.join("\n")) +
-                '><span class="when"><span class="badge ' +
-                ("NOW" === t ? "now" : "nx") +
-                '">' +
-                t +
-                '</span></span><span class="on">' +
-                (e.ic ? '<span class="em">' + u(e.ic) + "</span>" : "") +
-                '<span class="name">' +
-                u(H(e)) +
-                "</span></span></button>"
-              );
-            };
-          (o.getUTCFullYear() <= t &&
-            c < s.key &&
-            n.key === s.key &&
-            n.steps.length &&
-            (r += l("NEXT", n.steps[0])),
-          a.today) &&
-            (r +=
-              (a.cur >= 0 ? l("NOW", n.steps[a.cur]) : "") +
-                (a.next >= 0 ? l("NEXT", n.steps[a.next]) : "") ||
-              '<div class="msg">Nothing left on today\'s plan</div>');
-          return r
-            ? '<section class="nowbox" id="nownext">' + r + "</section>"
-            : "";
-        }
         function at(t, e) {
           var n = null;
           if (e.today)
@@ -1408,7 +1329,6 @@
                   ? '<section class="stay">' + stay + "</section>"
                   : "";
               })()),
-              (I += X(S, j, l)),
               (I +=
                 '<div class="filters" role="group">' +
                 x
@@ -1426,35 +1346,7 @@
                     );
                   })
                   .join("") +
-                "</div>"),
-              (I +=
-                '<details id="ov" class="contents"' +
-                (r ? " open" : "") +
-                "><summary><span>Contents · " +
-                S.steps.length +
-                ' stops</span><span class="chev" aria-hidden="true"></span></summary>' +
-                S.steps
-                  .map(function (t, e) {
-                    return (
-                      '<button class="crow' +
-                      (j.res[e].past ? " past" : "") +
-                      (j.today && e === j.cur ? " now" : "") +
-                      (j.today && e === j.next ? " next" : "") +
-                      '" data-jump="' +
-                      e +
-                      '"' +
-                      A(t.srcs.join("\n")) +
-                      '><span class="when">' +
-                      (t.lines && t.lines.length ? "" : q(t)) +
-                      '</span><span class="on">' +
-                      (t.ic ? '<span class="em">' + u(t.ic) + "</span>" : "") +
-                      '<span class="name">' +
-                      u(H(t)) +
-                      "</span></span></button>"
-                    );
-                  })
-                  .join("") +
-                "</details>"));
+                "</div>"));
             var M = S.steps.filter(function (t) {
               return (
                 "all" === T ||
@@ -1528,29 +1420,6 @@
                   },
                 ),
                   Array.prototype.forEach.call(
-                    t.querySelectorAll("[data-jump]"),
-                    function (t) {
-                      t.onclick = function () {
-                        !(function (t) {
-                          var e = document.getElementById("s" + t);
-                          e ||
-                            ((T = "all"),
-                            Y(!1),
-                            (e = document.getElementById("s" + t)));
-                          (e.scrollIntoView({ block: "start" }),
-                            window.scrollBy(
-                              0,
-                              -document.querySelector("header").offsetHeight -
-                                8,
-                            ),
-                            e.classList.remove("flash"),
-                            e.offsetWidth,
-                            e.classList.add("flash"));
-                        })(+t.getAttribute("data-jump"));
-                      };
-                    },
-                  ),
-                  Array.prototype.forEach.call(
                     t.querySelectorAll("[data-f]"),
                     function (t) {
                       t.onclick = function () {
@@ -1586,11 +1455,10 @@
                         n.open ? "true" : "false",
                       ),
                       (n.ontoggle = function () {
-                        (o.setAttribute(
+                        o.setAttribute(
                           "aria-expanded",
                           n.open ? "true" : "false",
-                        ),
-                          "ov" === n.id && (r = n.open));
+                        );
                       }));
                   },
                 );

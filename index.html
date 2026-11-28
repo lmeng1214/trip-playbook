@@ -59,6 +59,7 @@
         padding-top: env(safe-area-inset-top);
       }
       .top, .days, .meter, .links, main { padding-left: 16px; padding-right: 16px; }
+      main { padding-bottom: env(safe-area-inset-bottom); }
       .top {
         display: flex;
         align-items: center;
@@ -82,7 +83,7 @@
         color: var(--muted);
         letter-spacing: 0;
       }
-      .all, .nav, .daysel, .refresh {
+      .all, .nav, .daysel {
         min-width: 44px;
         min-height: 44px;
         display: inline-flex;
@@ -210,7 +211,7 @@
         min-height: 44px;
         text-align: left;
       }
-      .nowbox > .exp, .nowbox > .late, .nowbox > .msg { grid-column: 2 / -1; }
+      .nowbox > .msg { grid-column: 2 / -1; }
       .nl .on {
         grid-column: 2 / -1;
         min-width: 0;
@@ -366,10 +367,9 @@
         border-bottom: 2px solid var(--page);
         transform: rotate(-45deg);
       }
-      .meta, .trv, .note, .rowlink, .exp, .panel, .dayof, .dl, .late { grid-column: 2 / -1; }
+      .meta, .trv, .rowlink, .exp, .panel, .dayof, .dl { grid-column: 2 / -1; }
       .row > .meta,
       .row > .trv,
-      .row > .note,
       .row > .rowlink,
       .row > .exp,
       .row > .panel,
@@ -431,9 +431,6 @@
       }
       .ttl .chip { max-width: 100%; }
       .meta:empty { display: none; }
-      .tw { border-top: 1px solid var(--rule); }
-      .twcard { border-top: 1px solid var(--rule); padding: 8px 0; min-width: 0; }
-      .tw:not(:has(.twcard + .twcard)) > .twcard { border-top: 0; padding-top: 0; }
       .twname {
         font-size: 16px;
         line-height: 22px;
@@ -465,7 +462,7 @@
       .row.is-done.appchip .twnote,
       .row.is-done.appchip .call { color: var(--past); }
       .row.past.appchip .call, .row.is-done.appchip .call { border-color: var(--past); }
-      .trv, .sub, .dayof, .dl, .note, .det div, .k, .loose {
+      .trv, .sub, .dayof, .dl, .det div, .k, .loose {
         font-size: 16px;
         line-height: 22px;
         color: var(--muted);
@@ -515,26 +512,7 @@
         padding: 11px 8px;
         margin: -11px -8px;
       }
-      .foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-top: 16px;
-        padding-top: 4px;
-        padding-bottom: env(safe-area-inset-bottom);
-        font-size: 13px;
-        line-height: 18px;
-        color: var(--muted);
-      }
-      .foot span { overflow-wrap: anywhere; }
-      .refresh { font-size: 16px; color: var(--ink); flex: 0 0 auto; }
-      .late { padding: 0 0 8px; }
-      .late .lh { font-weight: 600; color: var(--ink); padding: 8px 0; }
-      .late .note, .late .warn { padding: 8px 0; }
-      .late .warn { color: var(--ink); }
-      .late .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-      .late a.go, .late .act, button.act, a.act {
+      button.act, a.act {
         min-height: 44px;
         min-width: 44px;
         display: inline-flex;
@@ -551,9 +529,7 @@
       .empty, .err, .msg { padding: 16px 0; color: var(--muted); overflow-wrap: anywhere; }
       .fb h2 { font-size: 16px; line-height: 22px; font-weight: 600; }
       .fb ol { padding-left: 1.2em; }
-      .vtabs { display: flex; border-bottom: 1px solid var(--rule); }
-      .vtabs .fchip { flex: 1; }
-      .ovr, .rrow {
+      .ovr {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -564,7 +540,7 @@
         border-bottom: 1px solid var(--rule);
         text-align: left;
       }
-      .ovr .ot, .rrow .rd {
+      .ovr .ot {
         font-family: ui-monospace, "SF Mono", Menlo, monospace;
         font-size: 12px;
         line-height: 22px;
@@ -572,8 +548,8 @@
         letter-spacing: 0;
         color: var(--amber);
       }
-      .ovr .on, .bi { font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
-      .oa, .prov, .on2 { color: var(--muted); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+      .ovr .on { font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+      .oa { color: var(--muted); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
       .ovr.past, .ovr.past .on, .ovr.past .ot { color: var(--past); }
       @keyframes inL { from { transform: translateX(12px); opacity: 0.2; } to { transform: none; opacity: 1; } }
       @keyframes inR { from { transform: translateX(-12px); opacity: 0.2; } to { transform: none; opacity: 1; } }
@@ -619,8 +595,7 @@
           n = null,
           a = !1,
           o = "day",
-          r = !1,
-          i = { on: !1, pos: null, msg: "" };
+          r = !1;
         function s() {
           var t = Date.now();
           if (d && d.now) {
@@ -663,11 +638,7 @@
         }
         function f(t, e) {
           return (
-            "https://www.google.com/maps/dir/?api=1" +
-            (i.pos
-              ? "&origin=" + i.pos.lat.toFixed(5) + "," + i.pos.lng.toFixed(5)
-              : "") +
-            "&destination=" +
+            "https://www.google.com/maps/dir/?api=1&destination=" +
             encodeURIComponent(t) +
             "&travelmode=" +
             (e || "transit")
@@ -688,16 +659,6 @@
         function m(t, e) {
           try {
             return "1" === localStorage.getItem(v(t, e));
-          } catch (t) {
-            return !1;
-          }
-        }
-        function y(t, e) {
-          return "skip:" + t.key + ":" + e.idx + ":" + e.text.slice(0, 40);
-        }
-        function h(t, e) {
-          try {
-            return "1" === localStorage.getItem(y(t, e));
           } catch (t) {
             return !1;
           }
@@ -738,8 +699,7 @@
             ["photo", "Photo"],
             ["transport", "Transport"],
           ],
-          T = "all",
-          E = !1;
+          T = "all";
         function A(t) {
           return ' data-src="' + u(t) + '"';
         }
@@ -786,7 +746,7 @@
                     t.d
                 : "";
             }
-            return "res" === o ? "reservations" : "overview";
+            return "overview";
           })();
           try {
             window.google && google.script && google.script.history
@@ -858,9 +818,7 @@
         function U(t) {
           if (!t.link && !t.dest && /^Teas:/.test(H(t))) return N;
           var e = (t.mode && t.mode.tm) || "transit";
-          return !t.dest || (!i.pos && t.link && t.lq)
-            ? t.link || ""
-            : f(t.dest, e);
+          return !t.dest || (t.link && t.lq) ? t.link || "" : f(t.dest, e);
         }
         function H(t) {
           return t.label || t.place;
@@ -947,7 +905,6 @@
         function W(t, e, n, a) {
           if (e.lines && e.lines.length) return appRow(t, e, n, a);
           var i = m(t, e),
-            skipped = h(t, e),
             s = (function (t, e) {
               var n = _(
                   t.steps
@@ -973,17 +930,15 @@
             })(t, e),
             cls = "row",
             badge = "";
-          ((a.res[n].past || skipped) && (cls += " past"),
+          (a.res[n].past && (cls += " past"),
             i && (cls += " is-done"),
-            skipped
-              ? (badge = '<span class="tag">Skipped</span>')
-              : a.today && n === a.cur
-                ? ((cls += " now"),
-                  (badge = '<span class="badge now">NOW</span>'))
-                : a.today &&
-                  n === a.next &&
-                  ((cls += " next"),
-                  (badge = '<span class="badge nx">NEXT</span>')));
+            a.today && n === a.cur
+              ? ((cls += " now"),
+                (badge = '<span class="badge now">NOW</span>'))
+              : a.today &&
+                n === a.next &&
+                ((cls += " next"),
+                (badge = '<span class="badge nx">NEXT</span>')));
           var link = U(e),
             ideas = (function (t) {
               var e = [];
@@ -1155,88 +1110,10 @@
             n.steps.length &&
             (r += l("NEXT", n.steps[0])),
           a.today) &&
-            ((r +=
-              ((a.cur >= 0 ? l("NOW", n.steps[a.cur]) : "") +
-                (a.next >= 0 ? l("NEXT", n.steps[a.next]) : "") ||
-                '<div class="msg">Nothing left on today\'s plan</div>')),
             (r +=
-              '<button class="exp' +
-              (E ? " open" : "") +
-              '" id="latebtn" aria-pressed="' +
-              E +
-              '" aria-expanded="' +
-              (E ? "true" : "false") +
-              '"><span class="name"><span class="em">🏃</span>Running late</span><span class="chev" aria-hidden="true"></span></button>'),
-            E &&
-              (r += (function (t, e) {
-                for (
-                  var n = e.nowMin,
-                    a = -1,
-                    o = e.cur >= 0 ? e.cur : e.next,
-                    r = Math.max(o, 0);
-                  o >= 0 && r < t.steps.length;
-                  r++
-                ) {
-                  var s = t.steps[r];
-                  if (s.time && !h(t, s)) {
-                    a = r;
-                    break;
-                  }
-                }
-                var c = t.steps.filter(function (n, a) {
-                    return e.res[a].past && n.time && !h(t, n);
-                  }),
-                  l = '<div class="late">';
-                i.msg && (l += '<div class="warn">' + u(i.msg) + "</div>");
-                if (a < 0)
-                  l += '<div class="lh">No more timed stops today</div>';
-                else {
-                  var d = t.steps[a],
-                    p = n - d.time.start;
-                  ((l +=
-                    '<div class="lh">' +
-                    (p > 0 ? "Late by " + J(p) : "Starts in " + J(-p)) +
-                    '</div><div class="note"' +
-                    A(d.srcs.join("\n")) +
-                    ">" +
-                    u(H(d)) +
-                    " · sheet time " +
-                    u(d.timeText) +
-                    "</div>"),
-                    (l +=
-                      '<div class="btns">' +
-                      (d.dest
-                        ? '<a class="go" href="' +
-                          u(f(d.dest, (d.mode && d.mode.tm) || "transit")) +
-                          '">🧭 ' +
-                          (i.pos ? "From here" : "Directions") +
-                          " in Maps</a>"
-                        : "") +
-                      '<button class="act" data-skip="' +
-                      a +
-                      '">⏭ Skip it</button></div>'));
-                }
-                c.length &&
-                  (l +=
-                    '<div class="note">Missed: ' +
-                    c
-                      .map(function (t) {
-                        return (
-                          "<span" +
-                          A(t.srcs.join("\n")) +
-                          ">" +
-                          u(t.timeText + " " + H(t)) +
-                          "</span>"
-                        );
-                      })
-                      .join(" · ") +
-                    "</div>");
-                return (
-                  (l +=
-                    '<div class="note">Location stays on this phone; only the Maps link uses it.</div>'),
-                  l + "</div>"
-                );
-              })(n, a)));
+              (a.cur >= 0 ? l("NOW", n.steps[a.cur]) : "") +
+                (a.next >= 0 ? l("NEXT", n.steps[a.next]) : "") ||
+              '<div class="msg">Nothing left on today\'s plan</div>');
           return r
             ? '<section class="nowbox" id="nownext">' + r + "</section>"
             : "";
@@ -1261,7 +1138,6 @@
             behavior: n && !r ? "smooth" : "auto",
           });
         }
-        var twOpen = { todos: !1 };
         function twLines(t) {
           return t
             .map(function (e, n) {
@@ -1276,44 +1152,17 @@
             ? '<a class="call" href="' + u(t.href) + '">' + u(t.label) + "</a>"
             : '<a class="chip" href="' + u(t.href) + '">' + u(t.label) + "</a>";
         }
-        function twCard(t, e, n) {
-          return (
-            '<article class="twcard"><div class="twname">' +
-            u(t) +
-            "</div>" +
-            twLines(e) +
-            '<div class="twacts">' +
-            twBtn(n) +
-            "</div></article>"
-          );
-        }
-        function twGroup(t, e, n) {
-          return (
-            '<details class="tw" data-tw="' +
-            t +
-            '"' +
-            (twOpen[t] ? " open" : "") +
-            "><summary><span>" +
-            u(e) +
-            '</span><span class="chev" aria-hidden="true"></span></summary>' +
-            n +
-            "</details>"
-          );
-        }
         function appRow(t, e, n, a) {
           var i = m(t, e),
-            skipped = h(t, e),
             cls = "row appchip",
             badge = "";
-          ((a.res[n].past || skipped) && (cls += " past"),
+          (a.res[n].past && (cls += " past"),
             i && (cls += " is-done"),
-            skipped
-              ? (badge = '<span class="tag">Skipped</span>')
-              : a.today && n === a.cur
-                ? (badge = '<span class="badge now">NOW</span>')
-                : a.today &&
-                  n === a.next &&
-                  (badge = '<span class="badge nx">NEXT</span>'));
+            a.today && n === a.cur
+              ? (badge = '<span class="badge now">NOW</span>')
+              : a.today &&
+                n === a.next &&
+                (badge = '<span class="badge nx">NEXT</span>'));
           return (
             '<article class="' +
             cls +
@@ -1340,38 +1189,6 @@
             (i ? "Done: " : "Mark done: ") +
             u(e.label) +
             '"></button></article>'
-          );
-        }
-        function tw() {
-          var t =
-            "https://docs.google.com/document/d/1Uh0nBuDfyv8eNrABWDS2B3YkEsMl4JtjRhANA7VNrrk/edit";
-          return twGroup(
-            "todos",
-            "To-dos",
-            twCard(
-              "Katherine: Redeem Prize",
-              [
-                "By 6:18 AM Mon 11/23, Taiwan time. Bring passport + EasyCard, iPASS or icash.",
-              ],
-              { href: t, label: "Private Doc" },
-            ) +
-              twCard(
-                "Call Wonstar Arrival",
-                [
-                  "By 10:39 PM Mon 11/30; arrive 10:39 PM Tue 12/1, Taiwan time",
-                ],
-                { href: "tel:+886223820889", label: "Call Wonstar", tel: 1 },
-              ),
-          );
-        }
-        function twBind() {
-          Array.prototype.forEach.call(
-            document.querySelectorAll("[data-tw]"),
-            function (t) {
-              t.ontoggle = function () {
-                twOpen[t.getAttribute("data-tw")] = t.open;
-              };
-            },
           );
         }
         function Y(c) {
@@ -1401,17 +1218,6 @@
                 C(t);
                 var r = g(t),
                   i =
-                    '<div class="vtabs"><button class="fchip' +
-                    ("trip" === o ? " on" : "") +
-                    '" data-v="trip" aria-pressed="' +
-                    ("trip" === o) +
-                    '">All days</button><button class="fchip' +
-                    ("res" === o ? " on" : "") +
-                    '" data-v="res" aria-pressed="' +
-                    ("res" === o) +
-                    '">Reservations</button></div>';
-                if ("trip" === o)
-                  i +=
                     '<section id="trip">' +
                     e.days
                       .map(function (e) {
@@ -1451,77 +1257,17 @@
                       })
                       .join("") +
                     "</section>";
-                else {
-                  var s = e.bookings.map(function (t) {
-                    return { k: 100 * t.mo + t.d, d: t.mo + "/" + t.d, b: t };
-                  });
-                  (s.sort(function (t, e) {
-                    return t.k - e.k;
-                  }),
-                    (i +=
-                      '<section id="res">' +
-                      s
-                        .map(function (t) {
-                          var e = t.b,
-                            n = e.steps
-                              .map(H)
-                              .concat(
-                                (e.hotels || []).map(function (t) {
-                                  return "🏨 " + t;
-                                }),
-                              )
-                              .filter(function (t, e, n) {
-                                return n.indexOf(t) === e;
-                              });
-                          return (
-                            '<div class="rrow"' +
-                            A([e.item].concat(n).join("\n")) +
-                            '><div class="rd">' +
-                            u(t.d) +
-                            '</div><div class="rb"><div class="bi">' +
-                            u(e.item) +
-                            "</div>" +
-                            (e.provider
-                              ? '<div class="prov">' + u(e.provider) + "</div>"
-                              : "") +
-                            '<div class="on2">' +
-                            (n.length
-                              ? "On " + u(n.join(" · "))
-                              : "Not on a stop card") +
-                            "</div>" +
-                            F(e) +
-                            "</div></div>"
-                          );
-                        })
-                        .join("") +
-                      "</section>"));
-                }
-                i += K();
                 var c = document.getElementById("main");
-                c.innerHTML = i;
-                twBind();
-                var l = document.getElementById("refresh");
-                l &&
-                  (l.onclick = function () {
-                    Q();
-                  });
-                (Array.prototype.forEach.call(
-                  c.querySelectorAll("[data-day]"),
-                  function (t) {
-                    t.onclick = function () {
-                      ((n = +t.getAttribute("data-day")),
-                        (a = !0),
-                        (o = "day"),
-                        (T = "all"),
-                        Y(!0));
-                    };
-                  },
-                ),
+                ((c.innerHTML = i),
                   Array.prototype.forEach.call(
-                    c.querySelectorAll("[data-v]"),
+                    c.querySelectorAll("[data-day]"),
                     function (t) {
                       t.onclick = function () {
-                        ((o = t.getAttribute("data-v")), Y(!1));
+                        ((n = +t.getAttribute("data-day")),
+                          (a = !0),
+                          (o = "day"),
+                          (T = "all"),
+                          Y(!0));
                       };
                     },
                   ),
@@ -1562,7 +1308,7 @@
                 }
                 for (
                   var s = function (e) {
-                      return !r[e].past && !h(t, o[e]);
+                      return !r[e].past;
                     },
                     c = -1,
                     l = -1,
@@ -1583,10 +1329,10 @@
                   (!o[c].time || o[c].time.start <= a);
                 return (
                   "today" === n && c >= 0 && !u && ((l = c), (c = -1)),
-                  { res: r, cur: c, next: l, today: "today" === n, nowMin: a }
+                  { res: r, cur: c, next: l, today: "today" === n }
                 );
               })(S, l),
-              I = tw(),
+              I = "",
               L = "Singapore" === S.countries[0];
             ((I +=
               '<section class="dayhead"><div class="dlock"><div class="dnum">' +
@@ -1657,22 +1403,6 @@
                           : "")
                       );
                     })
-                    .join("") +
-                  (Array.isArray(S.routeLinks)
-                    ? S.routeLinks
-                    : S.routeLink
-                      ? [{ label: "Day route in Maps", href: S.routeLink }]
-                      : []
-                  )
-                    .map(function (t) {
-                      return (
-                        '<a class="rowlink" href="' +
-                        u(t.href) +
-                        '"><span class="name"><span class="em">🗺️</span>' +
-                        u(t.label) +
-                        '</span><span class="go" aria-hidden="true">↗</span></a>'
-                      );
-                    })
                     .join("");
                 return stay
                   ? '<section class="stay">' + stay + "</section>"
@@ -1707,7 +1437,7 @@
                   .map(function (t, e) {
                     return (
                       '<button class="crow' +
-                      (j.res[e].past || h(S, t) ? " past" : "") +
+                      (j.res[e].past ? " past" : "") +
                       (j.today && e === j.cur ? " now" : "") +
                       (j.today && e === j.next ? " next" : "") +
                       '" data-jump="' +
@@ -1773,11 +1503,9 @@
                       );
                     })
                     .join("") +
-                  "</details>"),
-              (I += K()));
+                  "</details>"));
             var D = document.getElementById("main");
             ((D.innerHTML = I),
-              twBind(),
               (function (t, e) {
                 (Array.prototype.forEach.call(
                   t.querySelectorAll("[data-p]"),
@@ -1847,22 +1575,6 @@
                           o && at(e, { today: !0 }));
                       };
                     },
-                  ),
-                  Array.prototype.forEach.call(
-                    t.querySelectorAll("[data-skip]"),
-                    function (t) {
-                      t.onclick = function () {
-                        var n = e.steps[+t.getAttribute("data-skip")];
-                        (!(function (t, e, n) {
-                          try {
-                            n
-                              ? localStorage.setItem(y(t, e), "1")
-                              : localStorage.removeItem(y(t, e));
-                          } catch (t) {}
-                        })(e, n, !h(e, n)),
-                          Y(!1));
-                      };
-                    },
                   ));
                 Array.prototype.forEach.call(
                   t.querySelectorAll("details"),
@@ -1882,84 +1594,15 @@
                       }));
                   },
                 );
-                var a = document.getElementById("latebtn");
-                a &&
-                  (a.onclick = function () {
-                    (E = !E)
-                      ? (function () {
-                          if (((i.on = !0), !navigator.geolocation))
-                            return (
-                              (i.msg =
-                                "Location unavailable, so this is schedule-only."),
-                              void Y(!1)
-                            );
-                          ((i.msg = "Asking for location…"),
-                            Y(!1),
-                            navigator.geolocation.getCurrentPosition(
-                              function (t) {
-                                ((i.pos = {
-                                  lat: t.coords.latitude,
-                                  lng: t.coords.longitude,
-                                }),
-                                  (i.msg = ""),
-                                  Y(!1));
-                              },
-                              function () {
-                                ((i.pos = null),
-                                  (i.msg =
-                                    "Location denied, so this is schedule-only."),
-                                  Y(!1));
-                              },
-                              {
-                                enableHighAccuracy: !0,
-                                timeout: 15e3,
-                                maximumAge: 6e4,
-                              },
-                            ));
-                        })()
-                      : ((i = { on: !1, pos: null, msg: "" }), Y(!1));
-                  });
-                var o = document.getElementById("refresh");
-                o &&
-                  (o.onclick = function () {
-                    Q();
-                  });
               })(D, S),
               c && at(S, j));
           } else
             document.getElementById("main").innerHTML =
               '<div class="err">No days found in the sheet.</div>';
         }
-        function J(t) {
-          return (
-            (t >= 60 ? Math.floor(t / 60) + " h " : "") + (t % 60) + " min"
-          );
-        }
         var G = "",
           Z = "pb-data-v1",
           $ = !1;
-        function K() {
-          var t = (function () {
-            var t = Date.parse(e.generatedAt);
-            if (isNaN(t)) return "";
-            var n = new Date(t + 288e5);
-            return (
-              w[n.getUTCMonth()] +
-              " " +
-              n.getUTCDate() +
-              ", " +
-              p(60 * n.getUTCHours() + n.getUTCMinutes())
-            );
-          })();
-          return (
-            (window.__UPDATED = t),
-            '<footer class="foot"><span' +
-              (t ? ' data-extra="updated"' : "") +
-              ">" +
-              (t ? "Updated " + u(t) + " Taiwan/SG" : "From the trip sheet") +
-              '</span><button class="refresh" id="refresh">↻ Refresh</button></footer>'
-          );
-        }
         function V(n, a) {
           var o = (function (e) {
             var n = {};
@@ -1974,8 +1617,15 @@
                       (t.dayof = t.dayof || []));
                   }),
                   e.ideas.forEach(function (t) {
-                    ((t.parent = e.steps[t.pi] || null),
-                      t.parent && t.parent.ideas.push(t));
+                    var n = e.steps[t.pi] || null,
+                      a = (t.step && t.step.cells) || [];
+                    ((t.parent = n),
+                      n &&
+                        n.cells &&
+                        !a.some(function (t) {
+                          return n.cells.indexOf(t) >= 0;
+                        }) &&
+                        n.ideas.push(t));
                   }));
               }),
               e.bookings.forEach(function (t) {

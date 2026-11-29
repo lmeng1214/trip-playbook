@@ -774,7 +774,7 @@
         function U(t) {
           if (!t.link && !t.dest && /^Teas:/.test(H(t))) return N;
           var e = (t.mode && t.mode.tm) || "transit";
-          return !t.dest || (t.link && t.lq) ? t.link || "" : f(t.dest, e);
+          return t.link ? t.link : t.dest ? f(t.dest, e) : "";
         }
         function H(t) {
           return t.label || t.place;
